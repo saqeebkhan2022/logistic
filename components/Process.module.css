@@ -1,0 +1,186 @@
+.sequence {
+  --step-gap: 32px;
+  --icon-size: 85px;
+  --step-time: 1050ms;
+  --activate-time: 360ms;
+  --line-time: 690ms;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--step-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.step {
+  position: relative;
+  min-width: 0;
+}
+
+.icon {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin: 0 auto 24px;
+  color: var(--navy);
+  background: var(--orange);
+  border: 8px solid #ffe4d0;
+  border-radius: 26px;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 24px #ed793636;
+}
+
+.icon svg {
+  transform: rotate(6deg);
+}
+
+.step p {
+  margin-top: 12px;
+}
+
+.connector {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--icon-size) / 2 - 1.5px);
+  left: 50%;
+  width: calc(100% + var(--step-gap));
+  height: 3px;
+  overflow: hidden;
+  background: #e4e5e7;
+  border-radius: 2px;
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #ffa65e);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.sequence[data-phase='pending'] .icon,
+.sequence[data-phase='running'] .icon {
+  background: #f7f6f3;
+  border-color: #ece9e4;
+  color: #6c7683;
+  box-shadow: 0 4px 12px #101e3209;
+  transform: rotate(0deg);
+}
+
+.sequence[data-phase='pending'] .progress,
+.sequence[data-phase='running'] .progress {
+  transform: scaleX(0);
+}
+
+.sequence[data-phase='running'] .icon {
+  animation: activate var(--activate-time) cubic-bezier(.22, .8, .3, 1)
+    calc(var(--step) * var(--step-time)) both;
+}
+
+.sequence[data-phase='running'] .progress {
+  animation: connect-horizontal var(--line-time) linear
+    calc(var(--step) * var(--step-time) + var(--activate-time)) both;
+}
+
+@keyframes activate {
+  0% {
+    background: #f7f6f3;
+    border-color: #ece9e4;
+    color: #6c7683;
+    transform: rotate(0deg) scale(1);
+    box-shadow: 0 4px 12px #101e3209;
+  }
+  60% {
+    background: var(--orange);
+    border-color: #ffdfc7;
+    color: var(--navy);
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 0 0 9px #f477241c, 0 10px 24px #ed793636;
+  }
+  100% {
+    background: var(--orange);
+    border-color: #ffe4d0;
+    color: var(--navy);
+    transform: rotate(-6deg) scale(1);
+    box-shadow: 0 10px 24px #ed793636;
+  }
+}
+
+@keyframes connect-horizontal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes connect-vertical {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (max-width: 900px) {
+  .sequence { --step-gap: 20px; }
+}
+
+/* Keep all four steps connected in reading order on narrow screens. */
+@media (max-width: 560px) {
+  .sequence {
+    --icon-size: 67px;
+    --step-gap: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: var(--icon-size) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
+    column-gap: 20px;
+    min-height: var(--icon-size);
+  }
+  .icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    border-width: 7px;
+    border-radius: 21px;
+  }
+  .step h3 { grid-column: 2; margin-top: 4px; }
+  .step p { grid-column: 2; font-size: .9rem; margin-top: 7px; }
+  .connector {
+    top: calc(var(--icon-size) / 2);
+    left: calc(var(--icon-size) / 2 - 1.5px);
+    width: 3px;
+    height: calc(100% + var(--step-gap));
+  }
+  .progress {
+    background: linear-gradient(180deg, var(--orange), #ffa65e);
+    transform: scaleY(1);
+    transform-origin: center top;
+  }
+  .sequence[data-phase='pending'] .progress,
+  .sequence[data-phase='running'] .progress { transform: scaleY(0); }
+  .sequence[data-phase='running'] .progress {
+    animation-name: connect-vertical;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence[data-phase] .icon {
+    animation: none;
+    background: var(--orange);
+    border-color: #ffe4d0;
+    color: var(--navy);
+    transform: rotate(-6deg);
+    box-shadow: 0 10px 24px #ed793636;
+  }
+  .sequence[data-phase] .progress {
+    animation: none;
+    transform: none;
+  }
+}

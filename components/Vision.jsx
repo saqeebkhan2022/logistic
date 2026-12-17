@@ -1,0 +1,2 @@
+import {values} from '@/lib/content';import {Eyebrow} from './UI';import Icon from './Icon';
+export default function Vision(){return <section className="section dark vision" id="vision"><div className="container split reveal"><div><Eyebrow>Our vision</Eyebrow><h2>Leadership and innovation in business and community life, with logistics built on quality, safety and lasting relationships.</h2></div><div className="values-grid">{values.map(([icon,title])=><div key={title}><Icon name={icon}/>{title}</div>)}</div></div></section>}

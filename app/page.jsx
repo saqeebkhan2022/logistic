@@ -1,0 +1,3 @@
+import Hero from '@/components/Hero';import TrustStrip from '@/components/TrustStrip';import About from '@/components/About';import Services from '@/components/Services';import Advanced from '@/components/Advanced';import Facility from '@/components/Facility';import Industries from '@/components/Industries';import Process from '@/components/Process';import Business from '@/components/Business';import Vision from '@/components/Vision';import Quote from '@/components/Quote';
+export const metadata={title:'Integrated Logistics & Business Solutions in Abu Dhabi',alternates:{canonical:'/'}};
+export default function Home(){return <><Hero/><TrustStrip/><About/><Services/><Advanced/><Facility/><Industries/><Process/><Business/><Vision/><Quote/></>}

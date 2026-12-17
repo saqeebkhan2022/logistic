@@ -1,0 +1,1 @@
+import {Button} from '@/components/UI';export default function NotFound(){return <section className="page-intro dark"><div className="container"><h1>Page not found.</h1><p>Let's get you back on route.</p><Button href="/">Return home</Button></div></section>}
